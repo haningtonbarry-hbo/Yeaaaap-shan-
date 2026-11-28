@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12041f">
+<title>Shan's Little World</title>
+<meta name="description" content="A little world made just for Shan. Press play.">
+<meta property="og:title" content="Shan's Little World">
+<meta property="og:description" content="Made just for you. Press play.">
+<meta property="og:type" content="website">
+<!-- After deploying, set this to your real address: https://YOUR-USERNAME.github.io/YOUR-REPO/assets/img/og.jpg -->
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shan's World">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="scrollbar"></div>
+<div id="wallpaper"><video id="bgvideo" muted loop autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture></video></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- OPENING -->
+<div id="opening">
+  <div class="hero" id="hero"></div>
+  <div class="op-inner">
+    <div class="op-tag" id="opTag"></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="pct" id="pct">0%</div>
+    <button id="enter" type="button"></button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header class="top"><div class="wrap">
+    <div class="brand"><div class="dot">S</div><h1 id="brandName"></h1></div>
+    <nav class="pills" id="pills"></nav>
+  </div></header>
+
+  <main class="wrap">
+    <section id="music" style="padding-top:12px">
+      <div class="greet" id="greet"></div>
+      <div class="shortcuts" id="shortcuts"></div>
+    </section>
+    <section id="featured"><div id="featBox"></div></section>
+    <section id="jump"><h2><small>Made for you</small>Jump back in</h2><div class="hscroll" id="jumpRow"></div></section>
+    <section id="recents"><h2>Recents</h2><div class="rows" id="recentRows"></div></section>
+    <section id="comments"><h2 id="cTitle"></h2><div class="cstack" id="cstack"></div></section>
+    <section id="reel"><h2><small>Video</small><span id="reelTitle"></span></h2><div class="reel" id="reelBox"></div></section>
+  </main>
+
+  <section id="letter"><div class="wrap"><div class="paper" id="paper"></div></div></section>
+</div>
+
+<!-- persistent player -->
+<div id="mini" data-mode="bg">
+  <button class="thumb" id="miniThumb" aria-label="Open player">🎧</button>
+  <div class="info" id="miniInfo"><b id="miniTitle">Background soundtrack</b><span id="miniSub">Shan's Little World</span></div>
+  <button class="ib main" id="miniPlay" aria-label="Play / pause"></button>
+  <button class="ib x" id="miniExit" aria-label="Exit song"><svg viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg></button>
+  <div class="prog" id="miniProg"></div>
+</div>
+
+<div id="sheet" aria-hidden="true">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <button class="close" id="sheetClose" aria-label="Close player"><svg viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
+  <div class="big" id="bigArt"><img id="sheetImg" alt=""></div>
+  <h3 id="sheetTitle"></h3><div class="sub" id="sheetSub"></div>
+  <canvas id="viz" width="360" height="56" aria-hidden="true"></canvas>
+  <div class="seek"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div></div>
+  <div class="ctl">
+    <button class="ib2" id="prevBtn" aria-label="Previous cover"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+    <button class="round" id="sheetPlay" aria-label="Play or pause"></button>
+    <button class="ib2" id="nextBtn" aria-label="Next cover"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zM16 6v12h2V6z"/></svg></button>
+  </div>
+  <button class="exit" id="sheetExit">Exit song · back to soundtrack</button>
+</div>
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
